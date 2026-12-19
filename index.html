@@ -1,0 +1,15 @@
+---
+layout: default
+key: home
+---
+{% assign profile = site.pages | where: 'key', 'profile' | first %}
+{% assign research = site.pages | where: 'key', 'research' | first %}
+{% assign selected = research.items | where: 'featured', true %}
+<h1>{{ site.title }}</h1>
+<div class="intro">{{ profile.content | markdownify }}</div>
+<a class="github" href="{{ profile.github | escape }}">GitHub</a>
+<h2 class="section">Selected research</h2>
+{% for item in selected limit: 2 %}
+  {% include item.html compact=true %}
+{% endfor %}
+<a class="more" href="{{ '/projects/' | relative_url }}">View all projects <span aria-hidden="true">→</span></a>

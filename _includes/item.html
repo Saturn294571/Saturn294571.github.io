@@ -1,0 +1,17 @@
+<article>
+  <div class="heading">
+    {% if include.compact %}
+      <h3><a href="{{ research.url | relative_url }}#{{ item.id }}">{{ item.title | escape }}</a></h3>
+    {% else %}
+      <h2 id="{{ item.id }}">{{ item.title | escape }}</h2>
+    {% endif %}
+    <span class="status">{{ item.status | escape }}</span>
+  </div>
+  <p>{{ item.summary | escape }}</p>
+  {% unless include.compact %}
+    {{ item.detail | markdownify }}
+    {% for link in item.links %}
+      <a href="{{ link.url | relative_url | escape }}">{{ link.label | escape }}</a>
+    {% endfor %}
+  {% endunless %}
+</article>

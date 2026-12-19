@@ -1,0 +1,52 @@
+body {
+  margin: auto;
+  max-width: 960px;
+  padding: 0 32px 64px;
+  background: white;
+  color: #182633;
+  font: 17px/1.65 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+a {
+  color: #00665d;
+  text-underline-offset: .19em;
+  text-decoration-thickness: 1px;
+}
+a:hover, a[aria-current] { text-decoration: underline 2px; }
+:focus-visible { outline: 3px solid #0868bb; outline-offset: 4px; }
+.skip { position: absolute; top: -6em; background: white; }
+.skip:focus { top: 8px; }
+header, nav, .heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+}
+header, .heading { justify-content: space-between; }
+header {
+  padding: 24px 0;
+  border-bottom: 1px solid #ccd9d7;
+}
+header a { text-decoration: none; font-weight: 550; }
+.name { color: inherit; font-weight: 750; }
+main { max-width: 70ch; margin: 56px auto 0; }
+h1, h2, h3 { margin: 0; line-height: 1.25; letter-spacing: -.025em; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.25rem); margin-bottom: 18px; }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.22rem; }
+p { margin: 8px 0 0; }
+.intro { font-size: 1.15rem; margin-bottom: 10px; }
+.intro p:first-child, .status { color: #485e68; font-size: 1rem; }
+.github, .more { font-weight: 600; }
+.section { margin: 44px 0 14px; }
+article { border-top: 1px solid #ccd9d7; padding: 22px 0; }
+.status { font-size: .91rem; white-space: nowrap; }
+:target:is(h2) { scroll-margin-top: 24px; color: #00665d; }
+.more { display: block; border-top: 1px solid #ccd9d7; padding-top: 20px; }
+@media (max-width: 600px) {
+  body { padding-inline: 20px; }
+  header { padding: 16px 0; }
+  nav { width: 100%; gap: 4px 18px; }
+  main { margin-top: 32px; }
+  .heading { flex-direction: column; gap: 4px; }
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title }}</title>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="name" href="{{ '/' | relative_url }}"{% if page.key == 'home' %} aria-current="page"{% endif %}>{{ site.title }}</a>
+    <nav aria-label="Main">
+      {% assign keys = 'research,projects,awards' | split: ',' %}
+      {% for key in keys %}
+        {% assign target = site.pages | where: 'key', key | first %}
+        {% if target %}
+          <a href="{{ target.url | relative_url }}"{% if page.key == key %} aria-current="page"{% endif %}>{{ target.title | escape }}</a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+  </header>
+  <main id="main">{{ content }}</main>
+</body>
+</html>

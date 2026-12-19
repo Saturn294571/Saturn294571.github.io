@@ -1,0 +1,13 @@
+title: Dongju Noh
+repository: Saturn294571/Saturn294571.github.io
+baseurl: ""
+theme: null
+exclude:
+  - docs
+  - AGENTS.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+  - scripts

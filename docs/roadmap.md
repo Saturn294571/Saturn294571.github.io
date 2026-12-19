@@ -1,11 +1,13 @@
 # 구현 단계와 완료 조건
 
 - [x] M0 · 작업 지침, 화면 명세, 콘텐츠 초안 작성
-- [ ] M1 · 빌드 가능한 기본 사이트
+- [x] M1 · 빌드 가능한 기본 사이트
 - [ ] M2 · 콘텐츠와 화면 검수
 - [ ] M3 · 공개 배포 및 실사이트 확인
 
 ## M1
+[빌드 검사와 화면 검토 기록](m1-review.md)
+
 Gemfile에 github-pages를 사용하고 잠금 파일을 포함한다. _config.yml, index.html, _layouts/default.html과 page.html, _includes, assets/css, .gitignore를 만든다. page는 default를 상속하고 key별 항목을 렌더링한다. 내부 URL에 relative_url을 적용한다. _config.yml의 exclude에는 docs, AGENTS.md, README.md, Gemfile, Gemfile.lock, vendor, node_modules, scripts를 포함한다. 빌드 산출물과 로컬 캐시는 무시한다.
 
 README의 빌드 후 아래 검사를 실행한다.

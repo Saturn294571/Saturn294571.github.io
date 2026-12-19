@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<h1>{{ page.title | escape }}</h1>
+{{ content }}
+{% case page.key %}
+{% when 'research', 'projects' %}
+  {% for item in page.items %}
+    {% include item.html %}
+  {% endfor %}
+{% when 'awards' %}
+  {% for item in page.items %}
+    <article>
+      <h2>{{ item.title | escape }}</h2>
+      <p>{{ item.issuer | escape }} · {{ item.year }}</p>
+    </article>
+  {% endfor %}
+{% endcase %}
